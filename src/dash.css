@@ -1,0 +1,47 @@
+/* ===== Dashboard shell: the page never scrolls, the sidebar and the content scroll on their own ===== */
+html.in-app,html.in-app body{height:100%;overflow:hidden;scroll-behavior:auto}
+html.in-app #root{height:100vh;height:100dvh;display:flex;flex-direction:column}
+html.in-app .top{flex:none;position:relative;top:auto}
+html.in-app .app{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch;overflow:hidden}
+html.in-app .side{position:static;top:auto;height:auto;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+html.in-app main{min-height:0;min-width:0;max-width:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:22px 28px 64px;scroll-behavior:auto;animation:none}
+html.in-app main>.mi{max-width:1120px;margin:0 auto}
+/* AI Chat fills the available height; only the message list scrolls */
+html.in-app main.fill{overflow:hidden;padding:16px 24px 18px;display:flex;flex-direction:column}
+main.fill>.mi{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1180px}
+main.fill .pbody{flex:1;min-height:0;display:flex;flex-direction:column}
+main.fill .pbody>*{animation:none}
+main.fill .cwrap{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none}
+main.fill .cgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:stretch}
+main.fill .chatbox{height:100%;min-height:0;max-height:none}
+main.fill .msgs{position:relative;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto}
+main.fill .brief{position:static;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+@media(max-width:900px){
+  main.fill .cgrid{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+  main.fill .chatbox{flex:none;height:calc(100dvh - 190px);min-height:380px;order:1}
+  main.fill .brief{flex:none;order:2;overflow:visible}
+}
+@media(max-width:760px){
+  html.in-app .app{display:flex;flex-direction:column}
+  html.in-app .side{flex:none;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;position:static;padding:8px;border-right:0;border-bottom:1px solid var(--bd);box-shadow:none}
+  html.in-app main{flex:1;padding:14px 14px 48px}html.in-app main.fill{padding:10px 12px}
+}
+/* sidebar keeps the active page in view; bars animate without moving the layout */
+.side button.on{scroll-margin:40px}
+
+/* ===== dashboard pages ===== */
+.kv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.kv span{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;display:grid}.kv small{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.kv b{font-size:14px}
+.wb textarea{resize:vertical;min-height:56px;margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.chips .b{font-weight:500;font-size:13px;padding:6px 12px}
+.dh{justify-content:space-between;align-items:flex-start;margin:16px 0 4px}
+.bl{margin:8px 0 0;padding-left:20px}.bl li{padding:2px 0}.pre{white-space:pre-wrap;margin:8px 0 0}.card>b:first-child{display:block;margin-bottom:2px}
+.vf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.vf .b{height:40px}
+.ns{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.ns:first-of-type{border-top:0}
+.fbr{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}.fbr>div{height:10px;background:var(--ac2);border-radius:9px;overflow:hidden}.fbr i{display:block;height:100%;border-radius:9px;background:var(--ac)}.fbr i.w{background:#e8a317}.fbr i.r{background:#d8505a}.fbr i.g{background:var(--ac3)}.fbr b{text-align:right}
+.neg{color:var(--er)}.pos{color:var(--ok);font-weight:600}.big.neg{color:var(--er)}
+.crm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.crm .card{margin:0;padding:12px}.crm .big{font-size:22px}
+.ck2{display:flex;gap:8px;align-items:flex-start;color:var(--tx);margin-top:10px;font-size:14px}.ck2 input{width:auto;margin:3px 0 0}
+.pv{white-space:pre-wrap;overflow:auto;max-height:340px;background:var(--ac2);border-radius:10px;padding:12px;font-size:12.5px}
+td input[type=date]{padding:5px 8px;width:140px}td input:not([type=checkbox]):not([type=date]){padding:5px 8px;min-width:110px}td select{padding:5px 8px}
+a.b.s{display:inline-block;text-decoration:none;background:var(--ac2);color:var(--ac);font-weight:600}
+@media(max-width:640px){.fbr{grid-template-columns:100px 1fr 60px}.vf{grid-template-columns:1fr 1fr}}
+@media(max-height:860px){main.fill .brief{padding:14px}main.fill .brief dl>div{padding:6px 0}.bn{padding:8px 10px}.bb{margin-top:10px}}

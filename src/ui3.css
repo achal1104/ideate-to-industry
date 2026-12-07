@@ -1,0 +1,40 @@
+/* Polish layer: fonts, motion, per-screen banners. Loaded last. */
+:root{--hd:'Fraunces',Georgia,serif;--ease:cubic-bezier(.22,.8,.3,1)}
+body,button,input,select,textarea{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3{font-family:var(--hd);letter-spacing:-.015em}
+html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
+.pgwrap{animation:rise .5s var(--ease) both}
+main .pbody>*{animation:rise .55s var(--ease) both}
+main .pbody>*:nth-child(2){animation-delay:.06s}main .pbody>*:nth-child(3){animation-delay:.12s}main .pbody>*:nth-child(4){animation-delay:.18s}main .pbody>*:nth-child(n+5){animation-delay:.24s}
+.g>*{animation:pop .5s var(--ease) both}
+.g>*:nth-child(2){animation-delay:.05s}.g>*:nth-child(3){animation-delay:.1s}.g>*:nth-child(4){animation-delay:.15s}.g>*:nth-child(5){animation-delay:.2s}.g>*:nth-child(n+6){animation-delay:.25s}
+.card{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -14px hsl(var(--h,215) 60% 40%/.35)}
+.b{transition:transform .15s var(--ease),filter .2s,box-shadow .2s}
+.b:hover{transform:translateY(-1px);filter:brightness(1.06)}.b:active{transform:scale(.97)}
+table tbody tr{transition:background .2s}table tbody tr:hover{background:hsl(var(--h,215) 70% 50%/.07)}
+.side button{transition:background .2s,padding-left .2s var(--ease),color .2s}
+.side button:hover{padding-left:16px}
+.side button.on{box-shadow:inset 3px 0 0 hsl(var(--h,215) 70% 50%)}
+.nv{display:inline-block;transition:transform .25s var(--ease)}.side button:hover .nv{transform:scale(1.2) rotate(-6deg)}
+.tag{animation:pop .4s var(--ease) both}
+.cchips .b,.starts button{animation:rise .4s var(--ease) both}
+.row-a,.row-u{animation:rise .35s var(--ease) both}
+.typing i{animation:drift 1s ease-in-out infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+/* per-screen banner: accent colour from the screen name, layout style from the group */
+.pbn{display:flex;align-items:center;gap:16px;padding:20px 24px;margin:0 0 22px;border-radius:18px;position:relative;overflow:hidden;animation:pop .5s var(--ease) both}
+.pbn h1{margin:0;font-size:clamp(22px,3vw,32px)}.pbn small{text-transform:uppercase;letter-spacing:.14em;font-size:11px;opacity:.7;font-weight:700}
+.pbi{font-size:30px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;animation:drift 4s ease-in-out infinite}
+.pbn.g-Dashboard{background:linear-gradient(120deg,hsl(var(--h) 80% 55%/.16),hsl(calc(var(--h) + 40) 80% 60%/.06));border:1px solid hsl(var(--h) 60% 50%/.25)}
+.pbn.g-Dashboard .pbi{background:hsl(var(--h) 75% 55%/.2)}
+.pbn.g-Admin{background:#0f172a;color:#e2e8f0;border-radius:6px;border-left:6px solid hsl(var(--h) 80% 60%);font-family:ui-monospace,Menlo,monospace}
+.pbn.g-Admin h1{font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,2.4vw,24px);color:#fff}
+.pbn.g-Admin .pbi{background:hsl(var(--h) 70% 50%/.25);border-radius:6px}
+.pbn.g-Platform{border:2px dashed hsl(var(--h) 60% 55%/.5);border-radius:28px;justify-content:center;text-align:center;flex-direction:column;gap:6px}
+.pbn.g-Platform::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,hsl(var(--h) 90% 70%/.18),transparent 70%);background-size:200% 100%;animation:sheen 3.5s linear infinite;pointer-events:none}
+@media(max-width:640px){.pbn{padding:14px;gap:10px}.pbi{width:44px;height:44px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
